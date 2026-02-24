@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Test Case Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>🤖 AI-Powered QA Test Case Generator</h1>
+                    <p class="subtitle">Automatically generate comprehensive test cases from your requirements</p>
+                </div>
+                <div class="header-right">
+                    <button id="darkModeToggle" class="btn-icon" title="Toggle Dark Mode">🌙</button>
+                    <div id="authButtons" style="display: none;">
+                        <button id="loginBtn" class="btn btn-secondary btn-small">Login</button>
+                        <button id="signupBtn" class="btn btn-primary btn-small">Sign Up</button>
+                    </div>
+                    <div id="userInfo" style="display: none;">
+                        <span id="userName" class="user-name"></span>
+                        <button id="historyBtn" class="btn btn-secondary btn-small">📚 History</button>
+                        <button id="logoutBtn" class="btn btn-secondary btn-small">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Enter Your Requirement or User Story</h2>
+                <textarea 
+                    id="requirementInput" 
+                    placeholder="Example: As a user, I want to be able to login to the system using my email and password so that I can access my account."
+                    rows="6"
+                ></textarea>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="numCases">Number of Test Cases:</label>
+                        <input type="number" id="numCases" min="1" max="10" value="5">
+                    </div>
+                    
+                    <button id="generateBtn" class="btn btn-primary">
+                        <span class="btn-text">✨ Generate Test Cases</span>
+                        <span class="spinner" style="display: none;">⏳</span>
+                    </button>
+                </div>
+
+                <div class="examples">
+                    <h3>Example Requirements:</h3>
+                    <div class="example-buttons">
+                        <button class="example-btn" data-example="login">Login Feature</button>
+                        <button class="example-btn" data-example="registration">User Registration</button>
+                        <button class="example-btn" data-example="search">Search Functionality</button>
+                        <button class="example-btn" data-example="payment">Payment Processing</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <!-- Statistics Dashboard -->
+                <div id="statsContainer" class="stats-container"></div>
+
+                <div class="results-header">
+                    <h2>Generated Test Cases</h2>
+                    <div class="action-buttons">
+                        <button id="saveProjectBtn" class="btn btn-success" style="display: none;">💾 Save to History</button>
+                        <button id="saveBtn" class="btn btn-success">💾 Save Files</button>
+                        <button id="exportExcelBtn" class="btn btn-primary">📊 Export Excel</button>
+                        <button id="exportJiraBtn" class="btn btn-primary">🎯 JIRA CSV</button>
+                        <button id="exportBtn" class="btn btn-secondary">📄 Export Text</button>
+                    </div>
+                </div>
+
+                <div id="testCasesContainer"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with Flask + AI | Open Source QA Test Generator</p>
+        </footer>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="authModalClose">&times;</span>
+            <h2 id="authModalTitle">Login</h2>
+            
+            <div id="authForm">
+                <div class="form-group" id="nameGroup" style="display: none;">
+                    <label for="nameInput">Name</label>
+                    <input type="text" id="nameInput" placeholder="Your Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailInput">Email</label>
+                    <input type="email" id="emailInput" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="passwordInput">Password</label>
+                    <input type="password" id="passwordInput" placeholder="At least 6 characters" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button id="authSubmitBtn" class="btn btn-primary btn-block">Login</button>
+                </div>
+                
+                <div class="form-footer">
+                    <p id="authToggleText">
+                        Don't have an account? 
+                        <a href="#" id="authToggleLink">Sign up here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" id="historyModalClose">&times;</span>
+            <h2>📚 Your Project History</h2>
+            <div id="historyContainer" class="history-container">
+                <div class="loading">Loading your projects...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Refinement Modal -->
+    <div id="refinementModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="refinementModalClose">&times;</span>
+            <h2>Refine Test Case</h2>
+            <textarea id="refinementFeedback" placeholder="Enter your feedback or modifications..." rows="4"></textarea>
+            <button id="applyRefinement" class="btn btn-primary">Apply Refinement</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

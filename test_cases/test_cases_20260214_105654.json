@@ -1,0 +1,82 @@
+{
+  "requirement": "As a new user, I want to register for an account by providing my name, email, phone number, and password. The system should validate all inputs, check for duplicate emails, and send a verification email upon successful registration.",
+  "generated_at": "2026-02-14T10:56:54.646546",
+  "mode": "AI-Powered (Groq)",
+  "test_cases": [
+    {
+      "description": "Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass",
+      "expected_result": "The system should successfully register the user, send a verification email to the provided email address, and display a confirmation message.",
+      "id": "TC_001",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "High",
+      "steps": [
+        "Launch the registration page and enter a valid name.",
+        "Enter a unique and valid email address.",
+        "Enter a valid phone number.",
+        "Enter a strong and valid password.",
+        "Click the register button to submit the registration form."
+      ],
+      "title": "Successful Registration with Valid Inputs"
+    },
+    {
+      "description": "Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass",
+      "expected_result": "The system should display an error message indicating that the email address is already in use and prevent registration.",
+      "id": "TC_002",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "High",
+      "steps": [
+        "Launch the registration page and enter a valid name.",
+        "Enter an email address that is already registered in the system.",
+        "Enter a valid phone number.",
+        "Enter a strong and valid password.",
+        "Click the register button to submit the registration form."
+      ],
+      "title": "Registration with Duplicate Email"
+    },
+    {
+      "description": "Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass",
+      "expected_result": "The system should display an error message indicating that the email address is invalid and prevent registration.",
+      "id": "TC_003",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "Medium",
+      "steps": [
+        "Launch the registration page and enter a valid name.",
+        "Enter an email address with an invalid format (e.g., missing @ symbol).",
+        "Enter a valid phone number.",
+        "Enter a strong and valid password.",
+        "Click the register button to submit the registration form."
+      ],
+      "title": "Registration with Invalid Email Format"
+    },
+    {
+      "description": "Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass",
+      "expected_result": "The system should display an error message indicating that the password is weak and prevent registration.",
+      "id": "TC_004",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "Medium",
+      "steps": [
+        "Launch the registration page and enter a valid name.",
+        "Enter a unique and valid email address.",
+        "Enter a valid phone number.",
+        "Enter a weak password (e.g., less than 8 characters, no uppercase letter).",
+        "Click the register button to submit the registration form."
+      ],
+      "title": "Registration with Weak Password"
+    },
+    {
+      "description": "Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass",
+      "expected_result": "The system should display an error message indicating that the email field is required and prevent registration.",
+      "id": "TC_005",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "Low",
+      "steps": [
+        "Launch the registration page and enter a valid name.",
+        "Leave the email field empty.",
+        "Enter a valid phone number.",
+        "Enter a strong and valid password.",
+        "Click the register button to submit the registration form."
+      ],
+      "title": "Registration with Missing Fields"
+    }
+  ]
+}

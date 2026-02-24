@@ -1,0 +1,77 @@
+{
+  "requirement": "As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupons, see real-time price calculations including tax and shipping, save my cart for later, and proceed to checkout. The cart should persist across sessions and show low stock warnings if available quantity is less than 5.",
+  "generated_at": "2026-02-14T11:18:43.598407",
+  "mode": "AI-Powered (Groq)",
+  "test_cases": [
+    {
+      "description": "Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon",
+      "expected_result": "The cart should display the correct prices, including tax and shipping, and update in real-time as the quantity is changed.",
+      "id": "TC_001",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "High",
+      "steps": [
+        "Log in to the application and navigate to the product catalog.",
+        "Select a product and add it to the cart with a quantity of 2.",
+        "Verify that the cart displays the correct subtotal, tax, and shipping costs.",
+        "Update the quantity of the product to 3 and verify that the prices are updated in real-time."
+      ],
+      "title": "Add Items to Cart and Verify Real-Time Price Calculations"
+    },
+    {
+      "description": "Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon",
+      "expected_result": "The cart should display the updated price with the discount applied, including tax and shipping.",
+      "id": "TC_002",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "High",
+      "steps": [
+        "Log in to the application and navigate to the cart.",
+        "Add a product to the cart with a quantity of 1.",
+        "Apply a valid discount coupon to the cart."
+      ],
+      "title": "Apply Discount Coupon and Verify Price Update"
+    },
+    {
+      "description": "Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon",
+      "expected_result": "The cart should update to reflect the removal of the product, and the prices should be recalculated.",
+      "id": "TC_003",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "Medium",
+      "steps": [
+        "Log in to the application and navigate to the cart.",
+        "Add two products to the cart with quantities of 1 each.",
+        "Remove one of the products from the cart."
+      ],
+      "title": "Remove Item from Cart and Verify Cart Update"
+    },
+    {
+      "description": "Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon",
+      "expected_result": "The cart should still contain the product that was added and saved, with the correct prices and quantities.",
+      "id": "TC_004",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "High",
+      "steps": [
+        "Log in to the application and navigate to the cart.",
+        "Add a product to the cart with a quantity of 1.",
+        "Save the cart for later.",
+        "Log out of the application and log back in.",
+        "Navigate to the cart."
+      ],
+      "title": "Save Cart for Later and Verify Persistence Across Sessions"
+    },
+    {
+      "description": "Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon",
+      "expected_result": "The application should prevent the user from updating the quantity to more than the available quantity (3) and display a low stock warning.",
+      "id": "TC_005",
+      "preconditions": "System is accessible and user has necessary permissions",
+      "priority": "Medium",
+      "steps": [
+        "Log in to the application and navigate to the product catalog.",
+        "Select a product with an available quantity of 3.",
+        "Add the product to the cart with a quantity of 4.",
+        "Verify that a low stock warning is displayed.",
+        "Attempt to update the quantity of the product to 6."
+      ],
+      "title": "Low Stock Warning and Verify Quantity Limitation"
+    }
+  ]
+}

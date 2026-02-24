@@ -1,0 +1,94 @@
+QA TEST CASES
+================================================================================
+
+Requirement: As a new user, I want to register for an account by providing my name, email, phone number, and password. The system should validate all inputs, check for duplicate emails, and send a verification email upon successful registration.
+Generated at: 2026-02-14T10:56:54.646546
+Mode: AI-Powered (Groq)
+Total Test Cases: 5
+================================================================================
+
+Test Case ID: TC_001
+Title: Successful Registration with Valid Inputs
+Priority: High
+Description: Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Launch the registration page and enter a valid name.
+  2. Enter a unique and valid email address.
+  3. Enter a valid phone number.
+  4. Enter a strong and valid password.
+  5. Click the register button to submit the registration form.
+
+Expected Result: The system should successfully register the user, send a verification email to the provided email address, and display a confirmation message.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_002
+Title: Registration with Duplicate Email
+Priority: High
+Description: Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Launch the registration page and enter a valid name.
+  2. Enter an email address that is already registered in the system.
+  3. Enter a valid phone number.
+  4. Enter a strong and valid password.
+  5. Click the register button to submit the registration form.
+
+Expected Result: The system should display an error message indicating that the email address is already in use and prevent registration.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_003
+Title: Registration with Invalid Email Format
+Priority: Medium
+Description: Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Launch the registration page and enter a valid name.
+  2. Enter an email address with an invalid format (e.g., missing @ symbol).
+  3. Enter a valid phone number.
+  4. Enter a strong and valid password.
+  5. Click the register button to submit the registration form.
+
+Expected Result: The system should display an error message indicating that the email address is invalid and prevent registration.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_004
+Title: Registration with Weak Password
+Priority: Medium
+Description: Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Launch the registration page and enter a valid name.
+  2. Enter a unique and valid email address.
+  3. Enter a valid phone number.
+  4. Enter a weak password (e.g., less than 8 characters, no uppercase letter).
+  5. Click the register button to submit the registration form.
+
+Expected Result: The system should display an error message indicating that the password is weak and prevent registration.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_005
+Title: Registration with Missing Fields
+Priority: Low
+Description: Test case for: As a new user, I want to register for an account by providing my name, email, phone number, and pass
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Launch the registration page and enter a valid name.
+  2. Leave the email field empty.
+  3. Enter a valid phone number.
+  4. Enter a strong and valid password.
+  5. Click the register button to submit the registration form.
+
+Expected Result: The system should display an error message indicating that the email field is required and prevent registration.
+
+--------------------------------------------------------------------------------
+

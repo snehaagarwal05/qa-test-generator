@@ -1,0 +1,89 @@
+QA TEST CASES
+================================================================================
+
+Requirement: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupons, see real-time price calculations including tax and shipping, save my cart for later, and proceed to checkout. The cart should persist across sessions and show low stock warnings if available quantity is less than 5.
+Generated at: 2026-02-14T11:18:43.598407
+Mode: AI-Powered (Groq)
+Total Test Cases: 5
+================================================================================
+
+Test Case ID: TC_001
+Title: Add Items to Cart and Verify Real-Time Price Calculations
+Priority: High
+Description: Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Log in to the application and navigate to the product catalog.
+  2. Select a product and add it to the cart with a quantity of 2.
+  3. Verify that the cart displays the correct subtotal, tax, and shipping costs.
+  4. Update the quantity of the product to 3 and verify that the prices are updated in real-time.
+
+Expected Result: The cart should display the correct prices, including tax and shipping, and update in real-time as the quantity is changed.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_002
+Title: Apply Discount Coupon and Verify Price Update
+Priority: High
+Description: Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Log in to the application and navigate to the cart.
+  2. Add a product to the cart with a quantity of 1.
+  3. Apply a valid discount coupon to the cart.
+
+Expected Result: The cart should display the updated price with the discount applied, including tax and shipping.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_003
+Title: Remove Item from Cart and Verify Cart Update
+Priority: Medium
+Description: Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Log in to the application and navigate to the cart.
+  2. Add two products to the cart with quantities of 1 each.
+  3. Remove one of the products from the cart.
+
+Expected Result: The cart should update to reflect the removal of the product, and the prices should be recalculated.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_004
+Title: Save Cart for Later and Verify Persistence Across Sessions
+Priority: High
+Description: Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Log in to the application and navigate to the cart.
+  2. Add a product to the cart with a quantity of 1.
+  3. Save the cart for later.
+  4. Log out of the application and log back in.
+  5. Navigate to the cart.
+
+Expected Result: The cart should still contain the product that was added and saved, with the correct prices and quantities.
+
+--------------------------------------------------------------------------------
+
+Test Case ID: TC_005
+Title: Low Stock Warning and Verify Quantity Limitation
+Priority: Medium
+Description: Test case for: As a shopper, I want to add items to my cart, update quantities, remove items, apply discount coupon
+Preconditions: System is accessible and user has necessary permissions
+
+Test Steps:
+  1. Log in to the application and navigate to the product catalog.
+  2. Select a product with an available quantity of 3.
+  3. Add the product to the cart with a quantity of 4.
+  4. Verify that a low stock warning is displayed.
+  5. Attempt to update the quantity of the product to 6.
+
+Expected Result: The application should prevent the user from updating the quantity to more than the available quantity (3) and display a low stock warning.
+
+--------------------------------------------------------------------------------
+
